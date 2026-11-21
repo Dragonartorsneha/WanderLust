@@ -23,7 +23,6 @@ const listingRouter = require("./Routes/listing.js");
 const reviewRouter  = require("./Routes/review.js"); 
 const userRouter  = require("./Routes/user.js");
 
-
 const dbUrl= process.env.ATLASDB_URL;
 
 main()
