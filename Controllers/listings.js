@@ -3,9 +3,25 @@ const mbxgeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxgeocoding({ accessToken: mapToken });
 
-module.exports.index =async (req,res) => {
-    const alllisting = await Listing.find({});
-    res.render("listings/index.ejs",{ alllisting});
+module.exports.index = async (req, res) => {
+    const q = (req.query.q || "").trim();
+    let filter = {};
+
+    if (q) {
+        // escape special regex characters so the search is safe
+        const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(safe, "i"); // case-insensitive
+        filter = {
+            $or: [
+                { title: regex },
+                { location: regex },
+                { country: regex },
+            ],
+        };
+    }
+
+    const alllisting = await Listing.find(filter);
+    res.render("listings/index.ejs", { alllisting, q });
 };
 
 module.exports.renderNewForm = (req,res) =>{

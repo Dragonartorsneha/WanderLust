@@ -93,7 +93,12 @@
     </div>
 
 
-
+    <% if (alllisting.length === 0) { %>
+  <p class="mt-4 text-center">
+    No listings found<%= q ? ` for "${q}"` : "" %>.
+    <a href="/listings">View all</a>
+  </p>
+<% } %>
     <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
      <% for(let listing of alllisting) { %>
         <a href="/listings/<%= listing._id %>"class= "listing-link">
