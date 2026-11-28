@@ -45,6 +45,22 @@
     display: flex;
     align-items: center;
   }
+  @media (max-width: 767.98px){
+  #filters{
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+  }
+  .filter{
+    flex: 0 0 auto;
+    margin-right: 1.25rem;
+  }
+  .tax-toggle{
+    flex: 0 0 auto;
+    margin-left: 0;
+    white-space: nowrap;
+  }
+}
 </style>
 
 <div id="filters">
@@ -83,11 +99,11 @@
     <a href="/listings">View all</a>
   </p>
 <% } %>
-    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 mt-3">
      <% for(let listing of alllisting) { %>
         <a href="/listings/<%= listing._id %>"class= "listing-link">
     <div class="card col listing-card" >
-  <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height:20rem;">
+ <img src="<%= listing.image.url %>" class="card-img-top index-img" alt="listing_image">
   <div class="card-img-overlay"></div>
   <div class="card-body">
     <p class="card-text">
