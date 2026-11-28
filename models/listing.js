@@ -19,6 +19,11 @@ const listingSchema = new schema({
     price:Number,
     location:String,
     country:String,
+    category:{
+        type: String,
+        enum: ["trending", "rooms","iconic-cities","castles","amazing-pools","camping","farms","arctic","domes","boats"],
+        default: "trending",
+    },
     reviews:[{
         type:schema.Types.ObjectId,
         ref:"Review",

@@ -2,26 +2,22 @@ const Listing =require("../models/listing.js");
 const mbxgeocoding = require('@mapbox/mapbox-sdk/services/geocoding');
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxgeocoding({ accessToken: mapToken });
-
+const CATEGORIES = ["trending","rooms","iconic-cities","castles","amazing-pools","camping","farms","arctic","domes","boats"];
 module.exports.index = async (req, res) => {
-    const q = (req.query.q || "").trim();
+   const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+    const category = CATEGORIES.includes(req.query.category) ? req.query.category : "";
     let filter = {};
 
     if (q) {
-        // escape special regex characters so the search is safe
         const safe = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const regex = new RegExp(safe, "i"); // case-insensitive
-        filter = {
-            $or: [
-                { title: regex },
-                { location: regex },
-                { country: regex },
-            ],
-        };
+        const regex = new RegExp(safe, "i");
+        filter.$or = [{ title: regex }, { location: regex }, { country: regex }];
     }
+    if (category) filter.category = category;
 
     const alllisting = await Listing.find(filter);
-    res.render("listings/index.ejs", { alllisting, q });
+    res.render("listings/index.ejs", { alllisting, q, category });
+
 };
 
 module.exports.renderNewForm = (req,res) =>{

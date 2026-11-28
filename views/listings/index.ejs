@@ -5,92 +5,76 @@
         <button>Create new listings</button>
     </form> -->
     <style>
-      #filters{
-        display:flex;
-        flex-wrap: wrap;
-        align-items: center;
-      }
+  #filters{
+    display:flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
 
-      .filter{
-        text-align: center;
-        margin-right: 2rem;
-        margin-top: 2rem;
-        opacity: 0.7;
-      }
+  .filter{
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    opacity: 0.7;
+  }
 
-      .filter:hover{
-        opacity: 1;
-        cursor: pointer;
-      }
-      .filter p {  
-        font-size: 0.8rem;
-       }
+  .filter:hover{
+    opacity: 1;
+    cursor: pointer;
+  }
 
-      .tax-info{
-        display: none;
-      }
+  .filter.active-filter{
+    opacity: 1;
+    border-bottom: 2px solid black;
+  }
 
-      .tax-toggle{
-        border: 1px solid black;
-        border-radius: 1rem;
-        height: 3.25rem;
-        padding: 1rem;
-        margin-left:2rem ;
-        display: flex;
-        align-items: center;
-      }
+  .filter p {
+    font-size: 0.8rem;
+  }
 
-    </style>
+  .tax-info{
+    display: none;
+  }
 
+  .tax-toggle{
+    border: 1px solid black;
+    border-radius: 1rem;
+    height: 3.25rem;
+    padding: 1rem;
+    margin-left: 2rem;
+    display: flex;
+    align-items: center;
+  }
+</style>
 
-    <div id="filters">
-      <div class="filter">
-        <div><i class="fa-solid fa-fire"></i></div>
-        <p>Trending</p>
-      </div>
-    <div class="filter">
-        <div><i class="fa-solid fa-bed"></i></div>
-        <p>Rooms</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-mountain-city"></i></div>
-        <p>Iconic Cities</p>
-      </div >
-    <div class="filter">   
-        <div><i class="fa-brands fa-fort-awesome"></i></div>
-        <p>Castles</p> 
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-person-swimming"></i></div>
-        <p>Amazing Pools</p>
-      </div>
-    <div class="filter">
-        <div><i class="fa-solid fa-campground"></i></div>
-        <p>Camping</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-cow"></i></div>
-        <p>Cow</p>
-      </div>
-    <div class="filter"  >
-        <div><i class="fa-solid fa-snowflake "></i></div>
-        <p>Arctics</p>
-      </div>
-      <div class="filter">
-        <div><i class="fa-solid fa-igloo"></i></div>
-        <p>Domes</p>
-      </div>
-    <div class="filter">
-        <div><i class="fa-solid fa-ship"></i></div>
-        <p>Boats</p>
-      </div>
-      <div class="tax-toggle">
-  <div class="form-check-reverse form-switch">
-  <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-  <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
-</div>
-</div>
+<div id="filters">
+  <% const filters = [
+    ["trending","fa-solid fa-fire","Trending"],
+    ["rooms","fa-solid fa-bed","Rooms"],
+    ["iconic-cities","fa-solid fa-mountain-city","Iconic Cities"],
+    ["castles","fa-brands fa-fort-awesome","Castles"],
+    ["amazing-pools","fa-solid fa-person-swimming","Amazing Pools"],
+    ["camping","fa-solid fa-campground","Camping"],
+    ["farms","fa-solid fa-cow","Farms"],
+    ["arctic","fa-solid fa-snowflake","Arctics"],
+    ["domes","fa-solid fa-igloo","Domes"],
+    ["boats","fa-solid fa-ship","Boats"]
+  ]; %>
+  <% for (let [val, icon, label] of filters) { %>
+    <a href="<%= category === val ? '/listings' : '/listings?category=' + val %>"
+       class="filter text-decoration-none text-dark <%= category === val ? 'active-filter' : '' %>">
+      <div><i class="<%= icon %>"></i></div>
+      <p><%= label %></p>
+    </a>
+  <% } %>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
     </div>
+  </div>
+</div>
 
 
     <% if (alllisting.length === 0) { %>
